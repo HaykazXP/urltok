@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>UrlTok - Video Watcher</title>
+  <link rel="stylesheet" href="styles.css" />
+  
+</head>
+<body>
+  <main class="app feed">
+    <header class="header">
+      <h1>UrlTok</h1>
+      <p class="sub">Scroll up/down to watch</p>
+      <div id="statusText" class="status">Loading videos…</div>
+    </header>
+
+    <section class="stage" aria-label="Video stage">
+      <div class="stage-inner">
+        <div class="video-wrap">
+          <video id="stageVideo" class="stage-video" playsinline muted></video>
+          <div id="pauseOverlay" class="pause-overlay" aria-hidden="true">Stop</div>
+          <div id="loadingOverlay" class="loading-overlay" aria-hidden="true">
+            <div class="spinner" aria-label="Loading"></div>
+          </div>
+        </div>
+        <div class="actions" aria-label="Controls">
+          <button class="icon-btn" id="toggleAutoBtn" title="Auto scroll">
+            <span class="icon">⇅</span>
+            <span class="label">Auto</span>
+          </button>
+          <div class="icon-group" id="volumeGroup" title="Volume">
+            <button class="icon-btn" id="volumeBtn">
+              <span class="icon">🔊</span>
+              <span class="label">Vol</span>
+            </button>
+            <div class="popover">
+              <label class="volume vertical">
+                <input id="volume" type="range" min="0" max="100" value="100" />
+              </label>
+            </div>
+          </div>
+          <button id="deleteBtn" class="icon-btn danger" title="Delete video">
+            <span class="icon">🗑️</span>
+            <span class="label">Del</span>
+          </button>
+          <input id="autoScroll" type="checkbox" style="display:none" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
